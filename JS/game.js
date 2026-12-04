@@ -78,7 +78,9 @@ window.QuizGame = (() => {
       document.getElementById(`status${upper}`).textContent = 'PRONTA!';
       document.getElementById(`status${upper}`).style.color = '';
       const feedback = document.getElementById(`feedback${upper}`);
-      feedback.className = 'feedback'; feedback.textContent = team === 'a' ? 'Escolha com 1, 2, 3 ou 4' : 'Escolha com 5, 6, 7 ou 8';
+      const touchDevice = window.matchMedia('(pointer: coarse)').matches;
+      feedback.className = 'feedback';
+      feedback.textContent = touchDevice ? 'Toque em uma alternativa' : team === 'a' ? 'Escolha com 1, 2, 3 ou 4' : 'Escolha com 5, 6, 7 ou 8';
     });
   }
   function moveTeamCharacters(winner) {
