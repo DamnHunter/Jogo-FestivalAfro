@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7edcf">
+  <title>Cabo de Ideias — Quiz Tug War</title>
+  <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Cabo de Ideias, início"><span class="brand-mark">✦</span> CABO <span>DE IDEIAS</span></a>
+      <div class="top-note"><span class="live-dot"></span> DESAFIO EM DUPLA <span class="note-sep">•</span> 2 JOGADORES</div>
+      <button class="sound-button" id="soundButton" aria-label="Desativar efeitos sonoros" aria-pressed="true" title="Som ligado">♫ <span>som</span></button>
+    </header>
+
+    <section class="game-card" aria-label="Jogo Cabo de Ideias">
+      <div class="score-strip">
+        <div class="team-score team-score-a"><span class="score-icon">☀</span><span><b>OS INVENTORES</b><small>Equipe 1</small></span><strong id="scoreA">0</strong></div>
+        <div class="round-pill">RODADA <b id="roundNumber">1</b><span>/</span><b id="roundTotal">5</b></div>
+        <div class="team-score team-score-b"><strong id="scoreB">0</strong><span><b>OS EXPLORADORES</b><small>Equipe 2</small></span><span class="score-icon">✿</span></div>
+      </div>
+
+      <section class="arena" id="arena" aria-label="Arena de cabo de guerra">
+        <div class="sky-sun"></div><div class="cloud cloud-one"></div><div class="cloud cloud-two"></div>
+        <div class="hill hill-back"></div><div class="hill hill-front"></div>
+        <div class="flag flag-left">★</div><div class="flag flag-right">★</div>
+        <div class="tree tree-left"><i></i><b></b></div><div class="tree tree-right"><i></i><b></b></div>
+        <div class="arena-label label-left">PÁTIO DA ESCOLA</div><div class="arena-label label-right">GRANDE FINAL</div>
+        <div class="tug-line"><span class="mark mark-a"></span><span class="mark mark-center"></span><span class="mark mark-b"></span></div>
+        <div class="rope-track"><div class="rope" id="rope"><span class="rope-knot"></span></div><div class="rope-center" id="ropeMarker">◆</div></div>
+        <div class="character character-a" id="characterA" aria-label="Estudantes da equipe Os Inventores">
+          <div class="speech" id="speechA">A gente consegue!</div>
+          <div class="student student-one"><div class="head"><i class="hair"></i><i class="eye"></i><i class="smile"></i></div><div class="body shirt-uniform"></div><div class="arm arm-front"></div><div class="legs"></div></div>
+          <div class="student student-two"><div class="head"><i class="hair hair-curly"></i><i class="eye"></i><i class="smile"></i></div><div class="body shirt-uniform"></div><div class="arm arm-front"></div><div class="legs"></div></div>
+          <div class="student student-three"><div class="head"><i class="hair hair-side"></i><i class="eye"></i><i class="smile"></i></div><div class="body shirt-uniform"></div><div class="arm arm-front"></div><div class="legs"></div></div>
+          <div class="student student-four"><div class="head"><i class="hair hair-curly"></i><i class="eye"></i><i class="smile"></i></div><div class="body shirt-uniform"></div><div class="arm arm-front"></div><div class="legs"></div></div>
+        </div>
+        <div class="character character-b" id="characterB" aria-label="Estudantes da equipe Os Exploradores">
+          <div class="speech" id="speechB">Força, equipe!</div>
+          <div class="student student-one"><div class="head"><i class="hair hair-side"></i><i class="eye"></i><i class="smile"></i></div><div class="body shirt-uniform"></div><div class="arm arm-front"></div><div class="legs"></div></div>
+          <div class="student student-two"><div class="head"><i class="hair hair-curly"></i><i class="eye"></i><i class="smile"></i></div><div class="body shirt-uniform"></div><div class="arm arm-front"></div><div class="legs"></div></div>
+          <div class="student student-three"><div class="head"><i class="hair hair-side"></i><i class="eye"></i><i class="smile"></i></div><div class="body shirt-uniform"></div><div class="arm arm-front"></div><div class="legs"></div></div>
+          <div class="student student-four"><div class="head"><i class="hair hair-curly"></i><i class="eye"></i><i class="smile"></i></div><div class="body shirt-uniform"></div><div class="arm arm-front"></div><div class="legs"></div></div>
+        </div>
+        <div class="ground"></div><div class="grass grass-one">✳</div><div class="grass grass-two">✿</div><div class="grass grass-three">✳</div>
+        <div class="pull-toast" id="pullToast" aria-live="polite"></div>
+        <div class="start-overlay" id="startOverlay">
+          <div class="start-note">UM DESAFIO DE CONHECIMENTO</div><div class="start-sparkle">✦</div>
+          <h1>CABO DE<br><em>IDEIAS!</em></h1>
+          <p>Duas equipes. Perguntas diferentes.<br>Quem pensa rápido puxa mais forte!</p>
+          <button class="primary-button" id="startButton">COMEÇAR A JOGAR <span>→</span></button>
+          <small>JOGUEM JUNTOS NO MESMO TECLADO</small>
+        </div>
+        <div class="result-overlay hidden" id="resultOverlay" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+          <div class="result-confetti">✦　✳　✦</div><h2 id="resultTitle">VITÓRIA!</h2><p id="resultText"></p><button class="primary-button" id="restartButton">JOGAR DE NOVO <span>↻</span></button>
+        </div>
+      </section>
+
+      <section class="question-area" id="questionArea" aria-label="Perguntas das equipes">
+        <article class="question-panel panel-a"><div class="panel-heading"><span class="team-dot dot-a"></span><span>EQUIPE 1 <b>· OS INVENTORES</b></span><span class="turn-status" id="statusA">PRONTA!</span></div><div class="question-bubble"><span class="question-number" id="qNumberA">01</span><p id="questionA">Carregando pergunta...</p><span class="bubble-tail"></span></div><div class="answers" id="answersA"></div><div class="feedback" id="feedbackA" aria-live="polite">Escolha com 1, 2, 3 ou 4</div></article>
+        <article class="question-panel panel-b"><div class="panel-heading"><span class="team-dot dot-b"></span><span>EQUIPE 2 <b>· OS EXPLORADORES</b></span><span class="turn-status" id="statusB">PRONTA!</span></div><div class="question-bubble"><span class="question-number" id="qNumberB">01</span><p id="questionB">Carregando pergunta...</p><span class="bubble-tail"></span></div><div class="answers" id="answersB"></div><div class="feedback" id="feedbackB" aria-live="polite">Escolha com 5, 6, 7 ou 8</div></article>
+      </section>
+      <footer class="game-footer"><span>⚡ A PRIMEIRA EQUIPE A ACERTAR PUXA A CORDA!</span><span class="footer-keys"><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd> <i>·</i> <kbd>5</kbd><kbd>6</kbd><kbd>7</kbd><kbd>8</kbd></span></footer>
+    </section>
+    <p class="credit">FEITO PARA PENSAR, RIR E JOGAR JUNTO <span>✿</span></p>
+  </main>
+  <script src="JS/question.js"></script><script src="JS/rope.js"></script><script src="JS/game.js"></script><script src="JS/main.js"></script>
+</body>
+</html>
